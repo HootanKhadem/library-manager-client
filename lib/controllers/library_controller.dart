@@ -41,9 +41,9 @@ class LibraryController extends ChangeNotifier {
   }
 
   // Book actions
-  Future<void> addBook(String title, String author) async {
+  Future<void> addBook(String title, String author, String isbn, String publisher) async {
     if (title.trim().isEmpty || author.trim().isEmpty) return;
-    final created = await _repo.addBook(NewBook(title: title.trim(), author: author.trim()));
+    final created = await _repo.addBook(NewBook(title: title.trim(), author: author.trim(), isbn: isbn.trim(), publisher: publisher));
     _books = [..._books, created];
     notifyListeners();
   }

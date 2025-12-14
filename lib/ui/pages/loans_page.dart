@@ -95,10 +95,10 @@ class _LoansPageState extends State<LoansPage> {
                 itemCount: loans.length,
                 itemBuilder: (context, i) => _LoanTile(
                   loan: loans[i],
-                  book: books.firstWhere((b) => b.id == loans[i].bookId, orElse: () => const Book(id: '0', title: 'Unknown', author: '')),
+                  book: books.firstWhere((b) => b.id == loans[i].bookId, orElse: () => const Book(id: '0', title: 'Unknown', author: '', isbn: '', publisher: '')),
                   member: members.firstWhere((m) => m.id == loans[i].memberId, orElse: () => const Member(id: '0', name: 'Unknown')),
                 ),
-                separatorBuilder: (_, __) => const Divider(height: 1),
+                separatorBuilder: (_, _) => const Divider(height: 1),
               ),
             ),
           ),

@@ -14,7 +14,7 @@ void main() {
     expect(controller.members, isEmpty);
     expect(controller.loans, isEmpty);
 
-    await controller.addBook('Clean Code', 'Robert C. Martin');
+    await controller.addBook('Clean Code', 'Robert C. Martin', "12309571", "publisher");
     await controller.addMember('Bob');
 
     expect(controller.books.length, 1);

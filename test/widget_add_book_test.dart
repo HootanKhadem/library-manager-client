@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:library_manager/controllers/library_controller.dart';
 import 'package:library_manager/data/in_memory_library_repository.dart';
 import 'package:library_manager/ui/app.dart';
+import 'package:library_manager/ui/enums/book_page_field_names.dart';
 import 'package:provider/provider.dart';
 
 Widget _bootstrap() {
@@ -23,8 +24,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // Enter title and author
-    await tester.enterText(find.byKey(const Key('bookTitleField')), 'Clean Architecture');
-    await tester.enterText(find.byKey(const Key('bookAuthorField')), 'Robert C. Martin');
+    await tester.enterText(find.byKey(Key(BookPageFieldNames.bookTitleField.key)), 'Clean Architecture');
+    await tester.enterText(find.byKey(Key(BookPageFieldNames.bookAuthorField.key)), 'Robert C. Martin');
 
     // Tap add
     await tester.tap(find.byKey(const Key('addBookButton')));
