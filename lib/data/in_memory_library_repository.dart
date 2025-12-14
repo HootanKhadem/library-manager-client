@@ -26,7 +26,7 @@ class InMemoryLibraryRepository implements LibraryRepository {
 
   @override
   Future<Book> addBook(NewBook input) async {
-    final book = Book(id: _nextId(), title: input.title, author: input.author);
+    final book = Book(id: _nextId(), title: input.title, author: input.author, isbn: input.isbn, publisher: input.publisher);
     _books.add(book);
     return _delay(book);
   }

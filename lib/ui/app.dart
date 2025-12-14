@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:library_manager/controllers/library_controller.dart';
-import 'package:library_manager/ui/pages/books_page.dart';
-import 'package:library_manager/ui/pages/loans_page.dart';
-import 'package:library_manager/ui/pages/members_page.dart';
+import 'package:library_manager/ui/components/navigation_bar.dart';
 import 'package:provider/provider.dart';
 
 /// Root app widget.
@@ -43,33 +41,33 @@ class _LibraryAppState extends State<LibraryApp> {
   }
 }
 
-/// Web-friendly top navigation using a TabBar in the AppBar.
 class _HomeTabs extends StatelessWidget {
   const _HomeTabs();
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Library Manager'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(text: 'Books', icon: Icon(Icons.menu_book_outlined)),
-              Tab(text: 'Members', icon: Icon(Icons.group_outlined)),
-              Tab(text: 'Loans', icon: Icon(Icons.assignment_return_outlined)),
-            ],
-          ),
-        ),
-        body: const TabBarView(
-          children: [
-            BooksPage(),
-            MembersPage(),
-            LoansPage(),
-          ],
-        ),
-      ),
-    );
+    // return DefaultTabController(
+    //   length: 3,
+    //   child: Scaffold(
+    //     appBar: AppBar(
+    //       title: const Text('Library Manager'),
+    //       bottom: const TabBar(
+    //         tabs: [
+    //           Tab(text: 'Books', icon: Icon(Icons.menu_book_outlined)),
+    //           Tab(text: 'Members', icon: Icon(Icons.group_outlined)),
+    //           Tab(text: 'Loans', icon: Icon(Icons.assignment_return_outlined)),
+    //         ],
+    //       ),
+    //     ),
+    //     body: const TabBarView(
+    //       children: [
+    //         BooksPage(),
+    //         MembersPage(),
+    //         LoansPage(),
+    //       ],
+    //     ),
+    //   ),
+    // );
+    return NavigationExample(key: Key("value"));
   }
 }
