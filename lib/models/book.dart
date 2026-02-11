@@ -7,23 +7,33 @@ class Book {
   final String author;
   final String isbn;
   final String publisher;
+  final String? picture; // URL or path to book cover image
 
   const Book({
     required this.id,
     required this.title,
     required this.author,
     required this.isbn,
-    required this.publisher
+    required this.publisher,
+    this.picture,
   });
 
   // Copy with method is helpful for non-destructive updates.
-  Book copyWith({String? id, String? title, String? author, String? isbn, String? publisher}) =>
+  Book copyWith({
+    String? id,
+    String? title,
+    String? author,
+    String? isbn,
+    String? publisher,
+    String? picture,
+  }) =>
       Book(
         id: id ?? this.id,
         title: title ?? this.title,
         author: author ?? this.author,
         isbn: isbn ?? this.isbn,
-        publisher: publisher ?? this.publisher
+        publisher: publisher ?? this.publisher,
+        picture: picture ?? this.picture,
       );
 
   @override
@@ -40,11 +50,13 @@ class NewBook {
   final String author;
   final String isbn;
   final String publisher;
+  final String? picture;
 
   const NewBook({
     required this.title,
     required this.author,
     required this.isbn,
     required this.publisher,
+    this.picture,
   });
 }

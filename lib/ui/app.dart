@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:library_manager/controllers/library_controller.dart';
-import 'package:library_manager/ui/components/navigation_bar.dart';
+import 'package:library_manager/ui/pages/main_layout.dart';
+import 'package:library_manager/ui/style_constants.dart';
 import 'package:provider/provider.dart';
 
 /// Root app widget.
@@ -32,42 +33,23 @@ class _LibraryAppState extends State<LibraryApp> {
     return MaterialApp(
       title: 'Library Manager',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        scaffoldBackgroundColor: LibraryColors.background,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: LibraryColors.accent,
+          brightness: Brightness.dark,
+          background: LibraryColors.background,
+          surface: LibraryColors.cardBackground,
+        ),
+        textTheme: TextTheme(
+          headlineMedium: LibraryStyles.headline,
+          titleMedium: LibraryStyles.cardTitle,
+          bodyMedium: LibraryStyles.subheadline,
+        ),
         useMaterial3: true,
       ),
-      home: const _HomeTabs(),
+      home: const MainLayout(),
       debugShowCheckedModeBanner: false,
     );
   }
 }
 
-class _HomeTabs extends StatelessWidget {
-  const _HomeTabs();
-
-  @override
-  Widget build(BuildContext context) {
-    // return DefaultTabController(
-    //   length: 3,
-    //   child: Scaffold(
-    //     appBar: AppBar(
-    //       title: const Text('Library Manager'),
-    //       bottom: const TabBar(
-    //         tabs: [
-    //           Tab(text: 'Books', icon: Icon(Icons.menu_book_outlined)),
-    //           Tab(text: 'Members', icon: Icon(Icons.group_outlined)),
-    //           Tab(text: 'Loans', icon: Icon(Icons.assignment_return_outlined)),
-    //         ],
-    //       ),
-    //     ),
-    //     body: const TabBarView(
-    //       children: [
-    //         BooksPage(),
-    //         MembersPage(),
-    //         LoansPage(),
-    //       ],
-    //     ),
-    //   ),
-    // );
-    return NavigationExample(key: Key("value"));
-  }
-}

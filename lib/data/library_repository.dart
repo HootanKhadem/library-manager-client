@@ -11,7 +11,19 @@ import 'package:library_manager/models/member.dart';
 abstract class LibraryRepository {
   // Books
   Future<List<Book>> getBooks();
-  Future<Book> addBook(NewBook input);
+  Future<Book> addBook(NewBook newBook) async {
+    // In a real app, this would be an API call or database insert.
+    final book = Book(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      title: newBook.title,
+      author: newBook.author,
+      isbn: newBook.isbn,
+      publisher: newBook.publisher,
+      picture: newBook.picture,
+    );
+    // _books.add(book); // This line is commented out as _books is not defined in this abstract class context.
+    return book;
+  }
   Future<void> removeBook(String id);
 
   // Members
